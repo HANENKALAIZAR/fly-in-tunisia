@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FLY'IN Tunisia - Tours aériens en ULM au-dessus de la Tunisie">
+    <title>FLY IN TUNISIA</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@300;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root {
+            --primary-color: #0078d7;
+            --secondary-color: #005a9e;
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --border-color: #ddd;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --highlight-color: #ffc107;
+            --calendar-today: #e3f2fd;
+            --calendar-hover: #bbdefb;
+            --calendar-selected: #2196f3;
+            --calendar-disabled: #f5f5f5;
+        }
+
+        .booking-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .booking-modal {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 95%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--error-color);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+        }
+
+        .flight-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .flight-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .flight-image {
+            flex: 1;
+            min-width: 300px;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .flight-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .flight-details h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .detail-item {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            width: 120px;
+        }
+
+        .booking-date {
+            margin-bottom: 20px;
+        }
+
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .time-slot {
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover {
+            background-color: #e9f4ff;
+            border-color: var(--primary-color);
+        }
+
+        .time-slot.selected {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-book-now {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* Modern Calendar Styles */
+        .calendar-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .month-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .month-nav button {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .month-nav button:hover {
+            background-color: var(--calendar-hover);
+        }
+
+        #currentMonth {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 10px 0;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 3px auto;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .calendar-day:hover:not(.disabled):not(.empty) {
+            background-color: var(--calendar-hover);
+            transform: scale(1.1);
+        }
+
+        .calendar-day.selected {
+            background-color: var(--calendar-selected);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(33, 150, 243, 0.3);
+        }
+
+        .calendar-day.today:not(.selected) {
+            background-color: var(--calendar-today);
+            font-weight: bold;
+        }
+
+        .calendar-day.disabled {
+            color: #bbb;
+            background-color: var(--calendar-disabled);
+            cursor: not-allowed;
+        }
+
+        .calendar-day.empty {
+            background: none;
+            cursor: default;
+        }
+
+        .summary-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .payment-options {
+            margin-bottom: 20px;
+        }
+
+        .terms {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .flight-info {
+                flex-direction: column;
+            }
+
+            .flight-image,
+            .flight-details {
+                width: 100%;
+            }
+
+            .calendar-day {
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 10px 20px;
+            transition: top 0.3s ease-in-out;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .menu-icon {
+            font-size: 40px;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Slide-in Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            height: 100vh;
+            width: 250px;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 80px;
+            transition: right 0.4s ease-in-out;
+            z-index: 999;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        /* Close button in mobile menu */
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .close-menu:hover {
+            color: red;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+        }
+
+        .white-section {
+            background-color: white;
+            padding: 50px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .blue-section {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 50px;
+            clip-path: polygon(50% 0%, 100% 10%, 100% 100%, 0 100%, 0 10%);
+        }
+
+        .blue-section h2 {
+            font-size: 35px;
+            font-weight: 700;
+        }
+
+        .floating-book-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 100;
+        }
+
+        .floating-book-btn:hover {
+            background-color: darkred;
+        }
+
+        @media (max-width: 1024px) {
+            .blue-section h2 {
+                font-size: 28px;
+            }
+
+            .hero video {
+                clip-path: polygon(0 0, 100% 0, 100% 93%, 50% 100%, 0 93%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px;
+            }
+
+            .logo {
+                width: 100px;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .hero video {
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 50% 100%, 0 95%);
+            }
+
+            .floating-book-btn {
+                padding: 12px 18px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blue-section h2 {
+                font-size: 24px;
+            }
+
+            .floating-book-btn {
+                bottom: 15px;
+                left: 15px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+
+        .swiper {
+            width: 80%;
+            margin: auto;
+        }
+
+        .swiper-slide {
+            background: #2f4d66;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .flight-image {
+            width: 50%;
+            position: relative;
+        }
+
+        .flight-image img {
+            width: 50%;
+            border-radius: 10px;
+        }
+
+        .price-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: red;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 5px;
+            clip-path: polygon(100% 0, 100% 100%, 15% 100%, 0 50%, 15% 0);
+        }
+
+        .flight-info {
+            width: 45%;
+            text-align: left;
+        }
+
+        .flight-info h3 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .flight-info p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .book-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .book-btn:hover {
+            background: darkred;
+        }
+
+        .swiper-button-prev,
+        .swiper-button-next {
+            color: white;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: red;
+        }
+
+        @media (max-width: 768px) {
+            .swiper-slide {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .flight-image {
+                width: 100%;
+            }
+
+            .flight-info {
+                width: 100%;
+                margin-top: 15px;
+                text-align: center;
+            }
+        }
+
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        let lastScrollTop = 0;
+
+        // Toggle the header visibility based on scroll position
+        window.addEventListener("scroll", function () {
+            let header = document.querySelector("header");
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > lastScrollTop) {
+                // Scrolling down
+                header.style.top = "-100px"; // Hide header
+            } else {
+                // Scrolling up
+                header.style.top = "0"; // Show header
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // Ensure it's not negative
+        });
+
+        function redirectToBooking() {
+            window.location.href = "booking.html";
+        }
+
+        function toggleMenu() {
+            let menu = document.querySelector('.mobile-menu');
+            menu.classList.toggle('open');
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            new Swiper('.swiper', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+            });
+        });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <img src="logo-removebg-preview.png" class="logo" alt="Fly In Tunisia Logo">
+            <div class="menu-icon" onclick="toggleMenu()">☰</div>
+        </div>
+        <div class="mobile-menu">
+            <div class="close-menu" onclick="toggleMenu()">✖</div> <!-- Close Button -->
+            <a href="ABOUT US.html">À Propos</a>
+            <a href="reservation.html">Réservation</a>
+            <a href="try login.html">Login</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video autoplay loop muted>
+            <source src="0310.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <section class="white-section">
+        <p>Quand avez-vous pris pour la dernière fois de la hauteur pour admirer la beauté de la côte tunisienne ?
+            Les occasions de découvrir des paysages aussi spectaculaires sous un angle aussi unique sont rares. Fly’In
+            Tunisia
+            vous offre une vue imprenable sur des paysages à couper le souffle (plages turquoise, montagnes rocheux,
+            oasis, amphithéâtre El Jam).
+            Accompagné par votre instructeur, vous serez confortablement installé à bord du cockpit d’un ULM où vous
+            pouvez choisir parmi différents itinéraires selon vos préférences.
+            Vous êtes à la recherche de sensations fortes ? Vous voulez vivre une expérience inoubliable ? Rendez-vous à
+            l’aérodrome de Bekalta !</p>
+    </section>
+
+    <section class="blue-section">
+        <h2>FLIGHTS</h2>
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="flight-image">
+                        <img src="SS.jpg" alt="Flight 1">
+                        <div class="price-tag">400DT</div>
+                    </div>
+                    <div class="flight-info">
+                        <h3>SPECIAL DESERT</h3>
+                        <p>Découvrez les beaux paysages dans le désert Tunisien! Que vous ayez un ULM ou non, c’est
+                            possible !</p>
+                        <button class="book-btn">BOOK NOW</button>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="flight-image">
+                        <img src="air.jpg" alt="Flight 2">
+                        <div class="price-tag">200DT</div>
+                    </div>
+                    <div class="flight-info">
+                        <h3>30 MINUTES</h3>
+                        <p>vivez une experience unique avec notre tour aerien de 30 minutes au dessus de mahdia.
+                            survolez ses plages dorees , ses monuments historiques et ses paysages exceptionnels.</p>
+                        <button class="book-btn">BOOK NOW</button>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="flight-image">
+                        <img src="photo1.jpg" alt="Flight 3">
+                        <div class="price-tag">350DT</div>
+                    </div>
+                    <div class="flight-info">
+                        <h3>60 MINUTES</h3>
+                        <p>Découvrez le désert tunisien comme jamais auparavant avec notre tour aérien de 60 minutes.
+                            Survolez les majestueuses dunes et les paysages désertiques impressionnants, et vivez une
+                            expérience inoubliable dans l'immensité du Sahara.
+                            Réservez dès maintenant pour une aventure unique qui vous laissera des souvenirs gravés à
+                            jamais !</p>
+                        <button class="book-btn">BOOK NOW</button>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+
+
+    <!-- Modal de réservation -->
+    <div class="booking-container" id="bookingModal">
+        <div class="booking-modal">
+            <span class="close-btn" onclick="closeBookingModal()">&times;</span>
+
+            <div class="modal-header">
+                <h2>Réserver votre vol</h2>
+            </div>
+
+            <div class="flight-info">
+                <div class="flight-details">
+                    <h3 id="flightTitle">Tour Côtier de Monastir</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Durée:</span>
+                        <span id="flightDuration">30 minutes</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Prix:</span>
+                        <span id="flightPrice">200 DT</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Point de départ:</span>
+                        <span>Aérodrome de Bekalta</span>
+                    </div>
+                </div>
+
+
+                <div class="flight-image">
+                    <span class="detail-label"></span>
+                    <img id="flightImage" src=""" alt="">   
+   <img id=" flightImage" src="2024-09-29.jpg" alt="Tour en ULM"><img id="flightImage" src="SS.jpg" alt="Tour en ULM">
+                    <img id="flightImage" src="2021-10-26.jpg" alt="Tour en ULM">
+                </div>
+
+            </div>
+
+            <div class="booking-date">
+                <h3>Sélectionnez une date</h3>
+                <div class="calendar-container">
+                    <div class="month-nav">
+                        <button onclick="prevMonth()">&lt; Mois précédent</button>
+                        <h4 id="currentMonth">Avril 2025</h4>
+                        <button onclick="nextMonth()">Mois suivant &gt;</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-time">
+                <h3>Sélectionnez un horaire</h3>
+                <div class="time-slots" id="timeSlots">
+                    <div class="time-slot" onclick="selectTimeSlot(this)">09:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">09:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">10:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">10:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">11:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">11:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">12:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">12:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">13:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">13:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">14:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">14:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">15:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">15:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">16:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">16:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">17:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">17:30</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">18:00</div>
+                    <div class="time-slot" onclick="selectTimeSlot(this)">18:30</div>
+                </div>
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="fullName">Nom complet</label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="passengers">Nombre de passagers</label>
+                    <select id="passengers" class="form-control" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    <P>REMARQUE: Une personne/ vol</P>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Récapitulatif</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Vol:</span>
+                        <span id="summaryTitle">Tour Côtier de Monastir</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Date:</span>
+                        <span id="summaryDate">--/--/----</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Heure:</span>
+                        <span id="summaryTime">--:--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Passagers:</span>
+                        <span id="summaryPassengers">1</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Prix total:</span>
+                        <span id="summaryPrice">150 DT</span>
+                    </div>
+                </div>
+
+                <div class="payment-options">
+                    <h3>Mode de paiement</h3>
+                    <div class="form-group">
+                        <label>
+                            <input type="radio" name="paymentMethod" value="cash" checked> Paiement en espèces sur place
+                        </label>
+                    </div>
+                </div>
+
+                <div class="terms">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="termsAccepted" required> J'accepte les conditions de réservation
+                            et je comprends que toute annulation doit être effectuée au moins 2 heures avant l'heure
+                            prévue du vol.
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="confirmBooking">Confirmer la réservation</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const passengers = document.getElementById('passengers').value;
+            const flightTitle = document.getElementById('summaryTitle').innerText;
+            const flightDate = document.getElementById('summaryDate').innerText;
+            const flightTime = document.getElementById('summaryTime').innerText;
+            const totalPrice = document.getElementById('summaryPrice').innerText.replace(' DT', '');
+
+            // Validation
+            if (!selectedDate) {
+                showToast('Veuillez sélectionner une date', 'error');
+                return;
+            }
+            if (!selectedTime) {
+                showToast('Veuillez sélectionner un horaire', 'error');
+                return;
+            }
+            if (!document.getElementById('termsAccepted').checked) {
+                showToast('Veuillez accepter les conditions', 'error');
+                return;
+            }
+
+            // Try API first
+            try {
+                if (typeof AuthAPI !== 'undefined' && AuthAPI.isLoggedIn()) {
+                    // User is logged in, use API
+                    const response = await ReservationsAPI.create(
+                        1, // flightId - would need to be dynamic
+                        selectedDate.toISOString(),
+                        selectedTime,
+                        parseInt(passengers)
+                    );
+                    showToast('✅ Réservation confirmée !', 'success');
+                    closeBookingModal();
+                    this.reset();
+                    setTimeout(() => {
+                        window.location.href = 'LAST.html';
+                    }, 1500);
+                    return;
+                }
+            } catch (err) {
+                console.log('API failed, using localStorage fallback');
+            }
+
+            // Fallback: Store in localStorage
+            const reservation = {
+                id: 'RES-' + Date.now(),
+                destination: flightTitle,
+                date: selectedDate.toISOString(),
+                time: selectedTime,
+                passengers: parseInt(passengers),
+                price: totalPrice,
+                customer: { name: fullName, email: email, phone: phone },
+                createdAt: new Date().toISOString()
+            };
+
+            const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+            reservations.push(reservation);
+            localStorage.setItem('reservations', JSON.stringify(reservations));
+
+            // Auto-login for demo
+            if (!localStorage.getItem('currentUser')) {
+                localStorage.setItem('currentUser', JSON.stringify({
+                    name: fullName,
+                    email: email,
+                    phone: phone
+                }));
+            }
+
+            showToast('✅ Réservation confirmée !', 'success');
+            closeBookingModal();
+            this.reset();
+
+            setTimeout(() => {
+                window.location.href = 'LAST.html';
+            }, 1500);
+        });
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer') || createToastContainer();
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle') + '"></i> ' + message;
+            toast.style.cssText = 'padding: 12px 20px; background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; animation: slideIn 0.3s ease; border-left: 4px solid ' + (type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6');
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.style.cssText = 'position: fixed; bottom: 20px; right: 20px; z-index: 9999;';
+            document.body.appendChild(container);
+            return container;
+        }
+    </script>
+
+    <script>
+        // Variables globales
+        let selectedDate = null;
+        let selectedTime = null;
+        let currentYear = 2025;
+        let currentMonth = 3; // 0-indexed, so 3 = April
+
+        // Ouvrir le modal de réservation
+        function openBookingModal(title, duration, price, image) {
+            document.getElementById('flightTitle').textContent = title;
+            document.getElementById('flightDuration').textContent = duration + ' minutes';
+            document.getElementById('flightPrice').textContent = price + ' DT';
+            document.getElementById('summaryTitle').textContent = title;
+            document.getElementById('summaryPrice').textContent = price + ' DT';
+
+            // Utiliser un placeholder si l'image n'est pas disponible
+            document.getElementById('flightImage').src = image || 'https://via.placeholder.com/400x200';
+
+            document.getElementById('bookingModal').style.display = 'flex';
+            generateCalendar(currentMonth, currentYear);
+
+            // Empêcher le défilement de la page en arrière-plan
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fermer le modal de réservation
+        function closeBookingModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Sélectionner un créneau horaire
+        function selectTimeSlot(element) {
+            // Supprimer la sélection précédente
+            const timeSlots = document.querySelectorAll('.time-slot');
+            timeSlots.forEach(slot => {
+                slot.classList.remove('selected');
+            });
+
+            // Ajouter la sélection au créneau cliqué
+            element.classList.add('selected');
+            selectedTime = element.textContent;
+
+            // Mettre à jour le récapitulatif
+            document.getElementById('summaryTime').textContent = selectedTime;
+        }
+
+        // Générer le calendrier
+        function generateCalendar(month, year) {
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+
+            // Ajouter les en-têtes des jours de la semaine
+            const daysOfWeek = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+            daysOfWeek.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+
+            // Obtenir le premier jour du mois et le nombre de jours
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Ajouter les espaces vides pour les jours avant le premier jour du mois
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendarGrid.appendChild(emptyDay);
+            }
+
+            // Obtenir la date courante pour mettre en évidence aujourd'hui
+            const today = new Date();
+            const todayDate = today.getDate();
+            const todayMonth = today.getMonth();
+            const todayYear = today.getFullYear();
+
+            // Ajouter les jours du mois
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.textContent = i;
+
+                // Désactiver les jours passés
+                const currentDate = new Date(year, month, i);
+
+                if (currentDate < today || (i < todayDate && month === todayMonth && year === todayYear)) {
+                    day.classList.add('disabled');
+                } else {
+                    day.addEventListener('click', function () {
+                        selectDate(i, month, year, this);
+                    });
+
+                    // Mettre en évidence aujourd'hui
+                    if (i === todayDate && month === todayMonth && year === todayYear) {
+                        day.classList.add('today');
+                    }
+                }
+
+                calendarGrid.appendChild(day);
+            }
+
+            // Mettre à jour l'affichage du mois courant
+            const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+            document.getElementById('currentMonth').textContent = monthNames[month] + ' ' + year;
+        }
+
+        // Sélectionner une date
+        function selectDate(day, month, year, element) {
+            // Supprimer la sélection précédente
+            const days = document.querySelectorAll('.calendar-day');
+            days.forEach(d => {
+                if (!d.classList.contains('empty') && !d.classList.contains('disabled')) {
+                    d.classList.remove('selected');
+                }
+            });
+
+            // Ajouter la sélection au jour cliqué
+            element.classList.add('selected');
+
+            // Stocker la date sélectionnée
+            selectedDate = new Date(year, month, day);
+
+            // Mettre à jour le récapitulatif
+            const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+            document.getElementById('summaryDate').textContent = selectedDate.toLocaleDateString('fr-FR', options);
+
+            // Animation légère de confirmation
+            element.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Mois précédent
+        function prevMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar(currentMonth, currentYear);
+        }
+
+        // Mois suivant
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            generateCalendar(currentMonth, currentYear);
+        }
+
+        // Mettre à jour le nombre de passagers dans le récapitulatif
+        document.getElementById('passengers').addEventListener('change', function () {
+            document.getElementById('summaryPassengers').textContent = this.value;
+
+            // Mettre à jour le prix total
+            const basePrice = parseInt(document.getElementById('flightPrice').textContent);
+            const totalPrice = basePrice * parseInt(this.value);
+            document.getElementById('summaryPrice').textContent = totalPrice + ' DT';
+        });
+
+        // Soumettre le formulaire
+        document.getElementById('bookingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Vérifier que date et heure sont sélectionnées
+            if (!selectedDate) {
+                alert('Veuillez sélectionner une date');
+                return;
+            }
+
+            if (!selectedTime) {
+                alert('Veuillez sélectionner un horaire');
+                return;
+            }
+
+            // Simuler une confirmation de réservation
+            alert('Votre réservation a été confirmée! Un QR code vous sera envoyé par email.');
+            closeBookingModal();
+        });
+
+        // Initialiser le calendrier lors du chargement de la page
+        document.addEventListener('DOMContentLoaded', function () {
+            // Le calendrier sera généré lorsqu'on ouvrira le modal
+        });
+
+        // Fermer le modal si on clique en dehors
+        window.addEventListener('click', function (event) {
+            if (event.target === document.getElementById('bookingModal')) {
+                closeBookingModal();
+            }
+        });
+    </script>
+
+    <!-- Small Book Button - Bottom Left -->
+    <a href="reservation.html" class="floating-book-btn" style="
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    ">
+        <i class="fas fa-calendar-check"></i>
+        Réserver
+    </a>
+
+    <style>
+        .floating-book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.4) !important;
+        }
+    </style>
+
+    <footer>
+        <h3>Contact</h3>
+        <p>Email: contact@flyintunisia.com</p>
+        <p>Téléphone: +216 12 345 678</p>
+        <p>Adresse: Aérodrome de Bekalta, Monastir, Tunisie</p>
+    </footer>
+
+    <!--API Scripts-- >
+                <script src="js/api.js"></script>
+
+</body>
+
+</html>

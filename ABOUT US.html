@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLY IN TUNISIA</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1 {
+            align-items: center;
+            color: #003366;
+
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 10px 20px;
+            transition: top 0.3s ease-in-out;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .menu-icon {
+            font-size: 40px;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Slide-in Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            height: 100vh;
+            width: 250px;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 80px;
+            transition: right 0.4s ease-in-out;
+            z-index: 999;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        /* Close button in mobile menu */
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .close-menu:hover {
+            color: red;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+        }
+
+        .white-section {
+            background-color: white;
+            padding: 50px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .blue-section {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 50px;
+            clip-path: polygon(50% 0%, 100% 10%, 100% 100%, 0 100%, 0 10%);
+        }
+
+        .blue-section h2 {
+            font-size: 35px;
+            font-weight: 700;
+        }
+
+        .floating-book-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .floating-book-btn:hover {
+            background-color: darkred;
+        }
+
+        @media (max-width: 1024px) {
+            .blue-section h2 {
+                font-size: 28px;
+            }
+
+            .hero video {
+                clip-path: polygon(0 0, 100% 0, 100% 93%, 50% 100%, 0 93%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px;
+            }
+
+            .logo {
+                width: 100px;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .hero video {
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 50% 100%, 0 95%);
+            }
+
+            .floating-book-btn {
+                padding: 12px 18px;
+                font-size: 16px;
+            }
+        }
+
+        .swiper {
+            width: 80%;
+            margin: auto;
+        }
+
+        .swiper-slide {
+            background: #2f4d66;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+
+
+        .book-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #555;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        let lastScrollTop = 0;
+
+        // Toggle the header visibility based on scroll position
+        window.addEventListener("scroll", function () {
+            let header = document.querySelector("header");
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > lastScrollTop) {
+                // Scrolling down
+                header.style.top = "-100px"; // Hide header
+            } else {
+                // Scrolling up
+                header.style.top = "0"; // Show header
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // Ensure it's not negative
+        });
+
+        function redirectToBooking() {
+            window.location.href = "reservation.html";
+        }
+
+        function toggleMenu() {
+            let menu = document.querySelector('.mobile-menu');
+            menu.classList.toggle('open');
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            new Swiper('.swiper', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+            });
+        });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <img src="logo-removebg-preview.png" class="logo" alt="Fly In Tunisia Logo">
+            <div class="menu-icon" onclick="toggleMenu()">☰</div>
+        </div>
+        <div class="mobile-menu">
+            <div class="close-menu" onclick="toggleMenu()">✖</div> <!-- Close Button -->
+            <a href="try dashbord.html">Acceuil</a>
+            <a href="reservation.html">Réservation</a>
+            <a href="try login.html">Login</a>
+        </div>
+    </header>
+
+    <section class="hero">
+
+        <img src="air.jpg" type="image/jpg">
+
+    </section>
+
+    <section class="white-section">
+
+        <div class="container">
+            <h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAklJREFUSEvt1knIjlEUB/DfZx4yLLAyb5SykpCUjWQpQ1EyZkpEFkqKsrNQSham7GQIKTZKNjKUFQohw8KGKJGMz9H99Hjc932ft+/Tt3E3z3DvOf97z/n/z7kdemh09BCu/8DdGfnJeI23Oaf/ItR9cBQr8AXLcLYK3t3AfXER80tAHzAG78rgOeBRGImn+NRG7Acm0LkZm9U40Qx4OG5iUloU+XmB5+lZfY8c/sBgXMHsDOj7AnQc4vl7VE+8BQfQq+ZJI4cv09qJGZvvWIJzdXI8FjuLU67CgJobyC37hsU43y6rI8/bsbGIwrA2N9AUNHzVYXWABvg2BPHqjKU41WxhHeBO+wh7sHMHJrRAD3I+6i7g8NMfl5CTTBkn5q92F3Do9DLm1Ij1X7qtw+qc33ZAw35PwZ+97Zx4NA7icaG/B4Uc7hc191mSRK44RPG4V+h0SgXkGNbWBY7qcj1VmRrR/FWxluMOHlYMIr9NeVBm9dC0y6hesYlWYw2Op0WR+3JjCEZ3lt2sn5ycemNhKh7TG6BvwuHSXBDuWun7K6JTNRytdDwLuzGv5CG+92U83sa00v8ReNMIuRVw2A1KN4khycnKooCczDhchDOl/1NxtyvAYbs/Vax4P4TNGYfR0Z5gfJpbgAtdBQ6ZRU8O57cwo4HDDaXcb03SrE2uRps8ndrc5xT+6LXV0a9Qxqt0g6kS8I+1dXLcaTATN3AE69PNI7fJXUmO67rC6qpttMeyjHK+4xr0scnGftm0c+JmB2h7rseAfwI5jF8fJVo5KQAAAABJRU5ErkJggg=="
+                    /&gt; About Us — Fly'in Tunisia</h1>
+                <p>Bienvenue chez Fly'in Tunisia, votre passerelle vers une expérience aérienne inoubliable au-dessus
+                    des côtes magiques de Monastir, en Tunisie.</p>
+
+                <h2> Notre mission</h2>
+                <p>Offrir à chacun la chance de voir la beauté de notre pays… vue du ciel ! Que ce soit pour une
+                    première fois ou un énième vol, chaque itinéraire en ULM est pensé pour émerveiller.</p>
+
+                <h2>👨‍✈️ Une équipe passionnée</h2>
+                <p>Notre équipe est composée de pilotes certifiés, de passionnés d'aviation légère et de développeurs
+                    déterminés à rendre l'expérience aussi fluide que le vol lui-même.</p>
+
+                <h2>🔒 Simplicité & Sécurité</h2>
+                <p>De l'inscription jusqu'au vol, chaque étape est pensée pour garantir une expérience simple, rapide et
+                    sécurisée. Les paiements se font actuellement en espèce à l'arrivée, mais bientôt d'autres options
+                    seront disponibles.</p>
+
+                <h2>🚨 Respect & Engagement</h2>
+                <p>Pour garantir la qualité du service, nous avons mis en place une politique d'annulation claire. En
+                    cas d'annulations abusives, un système de liste rouge permet de préserver les créneaux pour les
+                    passagers sérieux. Mais pas d'inquiétude, tout le monde a droit à une seconde chance !</p>
+
+                <h2><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAqdJREFUSEvFllnITVEUx38fythHyiyROTxIFFGGiHjyYs5QXgwPKA/ixZgoIp4kZQh5krwgZMz0IGTIUDJk+FBE5v2vdbXb95yzz/k6+lbduveutddv7XXWcGpoIKlpIC71BY8CxlnQp4GLRS9QFNwPOAYMCEC3ganA47wBFAG3B24BXVKcPwUGA5/ywIuA9wLzI063ACvLBr8H2kac3gf6lw3+BjSNOP0CtCobfC/Hbe664htYNngrsCLidBOwqmywUngT6JPiWLcdCnwtGyx/XYGTwKDA+XVgCvAmD1Q2RdrJ9zkb2G9/THfP/kheYMUuBm4OTAN6Aas956OBs/Z7DHDO020AHgBHAXVCoqSB9f9CYD3QDvgNtAY+m5c0cC3wAWgEvLJgNXiqJAnc3RXQIWC4Z33N3WIG8CQC7g0ctCKrHFc2Zlog/1yGYBXPDaCDWSjadcCzIOSsVMu0h7v1WkC1IFHAqvi6tGd8BhjrUvQTmARo5SVJDFw5Mxk4bqk/4LbXnCTwCOCSKZYB29MKwwU00u3jC6bXbs7axypKZU3SDXiuL36qtVU2m0En4HUGuDGgNfgd6Av8yrBVRzwyvQp2TwheAuzMCZbZPLPdlwGVqrPrkBdmsxjYHYJVxZfNYBuwPOKwielVD1myy020RWYwDNCUq5pcesPQW4REkS21Ho74TlQrMKV1rmmv+i0atpNW2hVvp54CNgLngT856Xr+ehFcY0WoY2ojZfRhxUfSABlis7enB3oHnAAUiD5vgyDU/xNcV4wHJrqOaOPptcc1du/4Z9JGZjPbvdqtLXLeNDT7aCN3B/AjVMaWhOb0AtcOsxJWYVo8Kp7Drmc19QRPlBjYP9TSBoDaQ33e0ZQvgcpHw+G/vAjUM+vVx4rcuDSoHP0FbfF3H9giNgEAAAAASUVORK5CYII="
+                        /&gt; Où nous trouver ?</h2>
+                    <p>Nos vols décollent de Bekalta, près de Monastir, un endroit parfait pour commencer une aventure
+                        aérienne.</p>
+
+                    <div class="map-container">
+                        <!-- Google Maps iframe -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3208.020861844563!2d10.9714356758898!3d35.61680793173284!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13021827b2c3ad0f%3A0x159e61a3ea4e39fe!2sFly&#39;in%20Tunisia%20-%20ULM!5e0!3m2!1sfr!2stn!4v1713176901945!5m2!1sfr!2stn"
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+
+
+
+                    </div>
+        </div>
+        <h3>Contact</h3>
+        <p>Email: contact@flyintunisia.com</p>
+        <p>Téléphone: +216 12 345 678</p>
+        <p>Adresse: Aérodrome de Bekalta, Monastir, Tunisie</p>
+        <a href="reservation.html" class="floating-book-btn">&#128197; Book Now</a>
+
+
+
+</body>
+
+</html>

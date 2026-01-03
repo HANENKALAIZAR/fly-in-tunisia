@@ -1,0 +1,598 @@
+/* ================================================
+   FLY'IN TUNISIA - Mobile & Responsive Styles
+   ================================================ */
+
+/* ============================================
+   Mobile Navigation Improvements
+   ============================================ */
+
+/* Fixed header with better mobile padding */
+@media (max-width: 768px) {
+    .header {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .navbar {
+        padding: 0;
+    }
+
+    .logo {
+        height: 40px;
+    }
+
+    /* Better menu toggle */
+    .menu-toggle {
+        padding: var(--space-2);
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius);
+        backdrop-filter: blur(4px);
+    }
+
+    .menu-toggle span {
+        width: 24px;
+        height: 2px;
+    }
+
+    /* Fullscreen mobile menu */
+    .nav-menu {
+        width: 100%;
+        right: -100%;
+        padding-top: 80px;
+        background: linear-gradient(180deg, var(--primary-700) 0%, var(--primary-900) 100%);
+    }
+
+    .nav-menu.open {
+        right: 0;
+    }
+
+    .nav-menu a {
+        padding: var(--space-5) var(--space-6);
+        font-size: var(--text-lg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    .nav-menu a i {
+        width: 24px;
+        text-align: center;
+    }
+
+    .nav-menu a.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--accent-400);
+    }
+
+    .nav-menu a:hover {
+        background: rgba(255, 255, 255, 0.05);
+        padding-left: var(--space-8);
+    }
+}
+
+/* ============================================
+   Mobile Hero Section
+   ============================================ */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 100vh;
+        min-height: 100dvh;
+        /* Dynamic viewport height for mobile */
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        padding: 0 var(--space-4);
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        padding: 0 var(--space-4);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        padding: 0 var(--space-4);
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Better video clipping on mobile */
+    .hero video,
+    .hero-video {
+        clip-path: polygon(0 0, 100% 0, 100% 95%, 50% 100%, 0 95%);
+    }
+}
+
+/* ============================================
+   Mobile Cards & Content
+   ============================================ */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--space-4);
+    }
+
+    .section {
+        padding: var(--space-10) 0;
+    }
+
+    .card {
+        border-radius: var(--border-radius);
+        margin-bottom: var(--space-4);
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+        padding: var(--space-4);
+    }
+
+    .card-header h2 {
+        font-size: var(--text-lg);
+    }
+
+    .card-body {
+        padding: var(--space-4);
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+}
+
+/* ============================================
+   Mobile Tables
+   ============================================ */
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        min-width: 500px;
+    }
+
+    .table th,
+    .table td {
+        padding: var(--space-3);
+        font-size: var(--text-sm);
+        white-space: nowrap;
+    }
+
+    /* Alternative: Card-style table for mobile */
+    .table-mobile tbody tr {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-primary);
+        margin-bottom: var(--space-3);
+        border-radius: var(--border-radius);
+        padding: var(--space-4);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .table-mobile tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--space-2) 0;
+        border: none;
+    }
+
+    .table-mobile tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .reservation-actions {
+        flex-direction: row;
+        gap: var(--space-2);
+        margin-top: var(--space-3);
+    }
+
+    .reservation-actions .btn {
+        flex: 1;
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-xs);
+    }
+}
+
+/* ============================================
+   Mobile Forms
+   ============================================ */
+@media (max-width: 768px) {
+    .form-group {
+        margin-bottom: var(--space-4);
+    }
+
+    .form-control {
+        padding: var(--space-4);
+        font-size: 16px;
+        /* Prevents zoom on iOS */
+    }
+
+    .btn {
+        padding: var(--space-4) var(--space-6);
+        font-size: var(--text-base);
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-sm {
+        padding: var(--space-2) var(--space-4);
+        width: auto;
+    }
+}
+
+/* ============================================
+   Mobile Modals
+   ============================================ */
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .modal {
+        max-width: 100%;
+        max-height: 90vh;
+        border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+        margin: 0;
+    }
+
+    .modal-header {
+        padding: var(--space-4);
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 1;
+    }
+
+    .modal-body {
+        padding: var(--space-4);
+    }
+
+    .modal-footer {
+        padding: var(--space-4);
+        flex-direction: column;
+        gap: var(--space-2);
+        position: sticky;
+        bottom: 0;
+        background: white;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+
+    /* Booking modal specific */
+    .booking-modal {
+        max-height: 95vh;
+    }
+
+    .booking-flight-info {
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .booking-flight-image {
+        max-height: 150px;
+        order: -1;
+    }
+
+    .calendar-container {
+        padding: var(--space-3);
+    }
+
+    .calendar-day {
+        width: 36px;
+        height: 36px;
+        font-size: var(--text-sm);
+    }
+
+    .time-slots {
+        gap: var(--space-2);
+    }
+
+    .time-slot {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-sm);
+        flex: 0 0 calc(25% - var(--space-2));
+    }
+}
+
+/* ============================================
+   Mobile Login Page
+   ============================================ */
+@media (max-width: 768px) {
+    .login-page {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: var(--space-4);
+        padding-top: 80px;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .login-hero-text {
+        padding: var(--space-6) 0;
+        text-align: center;
+    }
+
+    .login-hero-text h1 {
+        font-size: 2rem;
+        margin-bottom: 0;
+    }
+
+    .login-hero-text h1 span {
+        display: inline;
+    }
+
+    .auth-container {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .auth-box {
+        padding: var(--space-6);
+        border-radius: var(--border-radius-lg);
+    }
+}
+
+/* ============================================
+   Mobile Dashboard
+   ============================================ */
+@media (max-width: 768px) {
+    .dashboard-header {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .dashboard-header .header-content {
+        flex-direction: column;
+        gap: var(--space-3);
+        text-align: center;
+    }
+
+    .dashboard-header .logo-text {
+        font-size: var(--text-base);
+    }
+
+    .dashboard-header .btn {
+        width: 100%;
+    }
+
+    .dashboard-container {
+        padding: var(--space-4);
+    }
+}
+
+/* ============================================
+   Mobile Flight Cards (Swiper)
+   ============================================ */
+@media (max-width: 768px) {
+    .swiper {
+        width: 95%;
+        padding: var(--space-4) 0;
+    }
+
+    .swiper-slide {
+        padding: var(--space-4);
+    }
+
+    .flight-card {
+        flex-direction: column;
+        padding: var(--space-4);
+    }
+
+    .flight-card-image {
+        min-width: 100%;
+        height: 180px;
+    }
+
+    .flight-card-content {
+        text-align: center;
+        padding: var(--space-4) 0;
+    }
+
+    .flight-card-content h3 {
+        font-size: var(--text-xl);
+    }
+
+    .flight-card-content p {
+        font-size: var(--text-sm);
+    }
+
+    .flight-price-tag {
+        font-size: var(--text-lg);
+        padding: var(--space-2) var(--space-4);
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        display: none;
+    }
+
+    .swiper-pagination {
+        bottom: 0;
+    }
+}
+
+/* ============================================
+   Mobile Footer
+   ============================================ */
+@media (max-width: 768px) {
+    .footer {
+        padding: var(--space-8) var(--space-4);
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+}
+
+/* ============================================
+   Mobile Floating Button
+   ============================================ */
+@media (max-width: 768px) {
+
+    .floating-btn,
+    .floating-book-btn {
+        bottom: var(--space-4);
+        left: var(--space-4);
+        right: var(--space-4);
+        width: auto;
+        text-align: center;
+    }
+
+    .floating-book-btn {
+        padding: var(--space-4);
+        font-size: var(--text-base);
+        border-radius: var(--border-radius-full);
+    }
+}
+
+/* ============================================
+   Mobile Toast Notifications
+   ============================================ */
+@media (max-width: 768px) {
+    .toast-container {
+        left: var(--space-4);
+        right: var(--space-4);
+        bottom: 80px;
+        /* Above floating button */
+    }
+
+    .toast {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* ============================================
+   Mobile QR Code
+   ============================================ */
+@media (max-width: 768px) {
+    .qr-code-container {
+        padding: var(--space-4);
+    }
+
+    .qr-code-container canvas {
+        max-width: 180px;
+        height: auto;
+    }
+
+    .reservation-details {
+        font-size: var(--text-sm);
+    }
+}
+
+/* ============================================
+   Tablet Specific (768px - 1024px)
+   ============================================ */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        max-width: 90%;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flight-card {
+        flex-direction: row;
+    }
+
+    .time-slot {
+        flex: 0 0 calc(20% - var(--space-2));
+    }
+}
+
+/* ============================================
+   Touch Device Optimizations
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Larger touch targets */
+    .btn {
+        min-height: 44px;
+    }
+
+    .time-slot {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .calendar-day {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    /* Remove hover effects on touch */
+    .btn:hover {
+        transform: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    /* Active state instead */
+    .btn:active {
+        transform: scale(0.98);
+    }
+}
+
+/* ============================================
+   Safe Area Insets (Notch on iPhone X+)
+   ============================================ */
+@supports (padding: max(0px)) {
+    .header {
+        padding-top: max(var(--space-4), env(safe-area-inset-top));
+    }
+
+    .modal {
+        padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    }
+
+    .floating-btn,
+    .floating-book-btn {
+        bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+
+    .header,
+    .nav-menu,
+    .floating-btn,
+    .floating-book-btn,
+    .toast-container,
+    .modal-overlay {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

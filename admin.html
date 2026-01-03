@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration | FLY'IN TUNISIA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f1729;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a2d4a, #0f1729);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .logo-text i {
+            color: #f97316;
+        }
+
+        .logo-text span {
+            color: #f97316;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            background: rgba(249, 115, 22, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: #ef4444;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab.active {
+            background: #f97316;
+            color: white;
+        }
+
+        /* Content */
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Cards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #f97316;
+        }
+
+        .stat-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        /* Table */
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-header h2 i {
+            color: #f97316;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 0.9rem;
+        }
+
+        /* Status badges */
+        .status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: rgba(249, 115, 22, 0.2);
+            color: #f97316;
+        }
+
+        .status-confirmed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .status-passed {
+            background: rgba(156, 163, 175, 0.2);
+            color: #9ca3af;
+        }
+
+        .status-cancelled {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            color: white;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #1a2d4a;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal h3 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .form-control option {
+            background: #1a2d4a;
+            color: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #f97316;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast {
+            padding: 12px 18px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast-error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo-text">
+            <i class="fas fa-plane"></i>
+            FLY'IN TUNISIA
+            <span>ADMIN</span>
+        </div>
+        <button class="logout-btn" onclick="handleLogout()">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+        </button>
+    </header>
+
+    <div class="tabs">
+        <button class="tab active" onclick="showSection('reservations')">
+            <i class="fas fa-calendar-alt"></i> Réservations
+        </button>
+        <button class="tab" onclick="showSection('blacklist')">
+            <i class="fas fa-ban"></i> Liste Noire
+        </button>
+        <button class="tab" onclick="showSection('clients')">
+            <i class="fas fa-users"></i> Clients
+        </button>
+    </div>
+
+    <main class="content">
+        <!-- Stats -->
+        <div class="stats" style="grid-template-columns: repeat(6, 1fr);">
+            <div class="stat-card">
+                <h3 id="statTotal">0</h3>
+                <p>Total Réservations</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="statPending">0</h3>
+                <p>En Attente</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="statConfirmed">0</h3>
+                <p>Confirmées</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="statBlacklist">0</h3>
+                <p>Liste Noire</p>
+            </div>
+            <div class="stat-card" style="border-color: #10b981;">
+                <h3 id="statTodayFlights" style="color: #10b981;">0</h3>
+                <p>Vols Aujourd'hui</p>
+            </div>
+            <div class="stat-card" style="border-color: #10b981;">
+                <h3 id="statTodayRevenue" style="color: #10b981;">0 DT</h3>
+                <p>Revenus Aujourd'hui</p>
+            </div>
+        </div>
+
+        <!-- Reservations Section -->
+        <div class="section active" id="reservations">
+            <div class="table-container">
+                <div class="table-header">
+                    <h2><i class="fas fa-calendar-check"></i> Réservations</h2>
+                    <button class="btn btn-primary" onclick="openCreateModal()">
+                        <i class="fas fa-plus"></i> Créer
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Vol</th>
+                            <th>Date</th>
+                            <th>Heure</th>
+                            <th>Prix</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Blacklist Section -->
+        <div class="section" id="blacklist">
+            <div class="table-container">
+                <div class="table-header">
+                    <h2><i class="fas fa-ban"></i> Liste Noire</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Nom</th>
+                            <th>Date d'ajout</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="blacklistTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Clients Section -->
+        <div class="section" id="clients">
+            <div class="table-container">
+                <div class="table-header">
+                    <h2><i class="fas fa-users"></i> Clients</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Réservations</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Reservation Modal -->
+    <div class="modal-overlay" id="createModal">
+        <div class="modal">
+            <h3><i class="fas fa-plus"></i> Créer une réservation</h3>
+            <form id="createForm" onsubmit="createReservation(event)">
+                <div class="form-group">
+                    <label>Nom du client</label>
+                    <input type="text" id="createName" class="form-control" placeholder="Nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label>Email du client</label>
+                    <input type="email" id="createEmail" class="form-control" placeholder="email@exemple.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" id="createPhone" class="form-control" placeholder="00 000 000">
+                </div>
+                <div class="form-group">
+                    <label>Vol</label>
+                    <select id="createFlight" class="form-control" required>
+                        <option value="Tour Côtier 30 MIN|200">Tour Côtier 30 MIN - 200 DT</option>
+                        <option value="Tour Panoramique 60 MIN|350">Tour Panoramique 60 MIN - 350 DT</option>
+                        <option value="Spécial Désert|400">Spécial Désert - 400 DT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="createDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Heure</label>
+                    <select id="createTime" class="form-control" required>
+                        <option value="07:00">07:00</option>
+                        <option value="08:00">08:00</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal('createModal')">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Créer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        var allReservations = [];
+        var allUsers = [];
+        var blacklist = [];
+
+        // Init
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check admin
+            var user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (!user.isAdmin) {
+                window.location.href = 'try login.html';
+                return;
+            }
+
+            loadData();
+        });
+
+        // Load all data
+        function loadData() {
+            allReservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+            allUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            blacklist = JSON.parse(localStorage.getItem('blacklist') || '[]');
+
+            // Auto-blacklist clients with passed reservations (not confirmed)
+            autoBlacklistPassed();
+
+            updateStats();
+            renderReservations();
+            renderBlacklist();
+            renderClients();
+        }
+
+        // Auto-blacklist clients with passed reservations
+        function autoBlacklistPassed() {
+            var now = new Date();
+            var changed = false;
+
+            for (var i = 0; i < allReservations.length; i++) {
+                var r = allReservations[i];
+
+                // Skip if already confirmed or cancelled
+                if (r.status === 'confirmed' || r.status === 'cancelled') continue;
+
+                // Check if passed
+                var resDate = new Date(r.date);
+                var timeParts = r.time.split(':');
+                resDate.setHours(parseInt(timeParts[0]), parseInt(timeParts[1]));
+
+                if (resDate < now && r.customer && r.customer.email) {
+                    // Check if already blacklisted
+                    var alreadyBlacklisted = false;
+                    for (var j = 0; j < blacklist.length; j++) {
+                        if (blacklist[j].email === r.customer.email) {
+                            alreadyBlacklisted = true;
+                            break;
+                        }
+                    }
+
+                    if (!alreadyBlacklisted) {
+                        blacklist.push({
+                            email: r.customer.email,
+                            date: now.toISOString(),
+                            reason: 'No-show: ' + r.id
+                        });
+                        changed = true;
+                    }
+                }
+            }
+
+            if (changed) {
+                localStorage.setItem('blacklist', JSON.stringify(blacklist));
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            var pending = 0, confirmed = 0;
+            var todayFlights = 0, todayRevenue = 0;
+            var now = new Date();
+            var todayStr = now.toISOString().split('T')[0];
+
+            for (var i = 0; i < allReservations.length; i++) {
+                var r = allReservations[i];
+
+                if (r.status === 'confirmed') {
+                    confirmed++;
+                } else if (r.status !== 'cancelled') {
+                    pending++;
+                }
+
+                // Calculate today's stats (only confirmed)
+                var resDateStr = new Date(r.date).toISOString().split('T')[0];
+                if (resDateStr === todayStr && r.status === 'confirmed') {
+                    todayFlights++;
+                    todayRevenue += (r.totalPrice || r.price || 0);
+                }
+            }
+
+            document.getElementById('statTotal').textContent = allReservations.length;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statConfirmed').textContent = confirmed;
+            document.getElementById('statBlacklist').textContent = blacklist.length;
+            document.getElementById('statTodayFlights').textContent = todayFlights;
+            document.getElementById('statTodayRevenue').textContent = todayRevenue + ' DT';
+        }
+
+        // Show section
+        function showSection(id) {
+            var sections = document.querySelectorAll('.section');
+            var tabs = document.querySelectorAll('.tab');
+
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.remove('active');
+            }
+
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Render reservations
+        function renderReservations() {
+            var table = document.getElementById('resTable');
+
+            if (allReservations.length === 0) {
+                table.innerHTML = '<tr><td colspan="8" class="no-data">Aucune réservation</td></tr>';
+                return;
+            }
+
+            // Sort by date
+            allReservations.sort(function (a, b) {
+                return new Date(a.date) - new Date(b.date);
+            });
+
+            var html = '';
+            for (var i = 0; i < allReservations.length; i++) {
+                var r = allReservations[i];
+                var status = getStatus(r);
+                var statusClass = 'status-' + status.toLowerCase().replace(' ', '');
+
+                html += '<tr>';
+                html += '<td>' + (r.id || '-').substring(0, 12) + '</td>';
+                html += '<td>' + (r.customer ? r.customer.name + '<br><small style="color: rgba(255,255,255,0.5);">' + r.customer.email + '</small>' : '-') + '</td>';
+                html += '<td>' + (r.flight ? r.flight.name : r.destination || '-') + '</td>';
+                html += '<td>' + formatDate(r.date) + '</td>';
+                html += '<td>' + r.time + '</td>';
+                html += '<td>' + (r.totalPrice || r.price || 0) + ' DT</td>';
+                html += '<td><span class="status status-' + getStatusClass(status) + '">' + status + '</span></td>';
+                html += '<td class="actions">';
+                if (status === 'En attente') {
+                    html += '<button class="btn btn-success" onclick="confirmPayment(' + i + ')"><i class="fas fa-check"></i> Payé</button>';
+                }
+                html += '</td>';
+                html += '</tr>';
+            }
+
+            table.innerHTML = html;
+        }
+
+        // Get status
+        function getStatus(r) {
+            if (r.status === 'confirmed') return 'Confirmé';
+            if (r.status === 'cancelled') return 'Annulé';
+
+            var resDate = new Date(r.date);
+            var timeParts = r.time.split(':');
+            resDate.setHours(parseInt(timeParts[0]), parseInt(timeParts[1]));
+
+            if (resDate < new Date()) return 'Passé';
+            return 'En attente';
+        }
+
+        // Get status class
+        function getStatusClass(status) {
+            if (status === 'Confirmé') return 'confirmed';
+            if (status === 'Annulé') return 'cancelled';
+            if (status === 'Passé') return 'passed';
+            return 'pending';
+        }
+
+        // Confirm payment
+        function confirmPayment(index) {
+            allReservations[index].status = 'confirmed';
+            localStorage.setItem('reservations', JSON.stringify(allReservations));
+            showToast('Paiement confirmé', 'success');
+            loadData();
+        }
+
+        // Render blacklist
+        function renderBlacklist() {
+            var table = document.getElementById('blacklistTable');
+
+            if (blacklist.length === 0) {
+                table.innerHTML = '<tr><td colspan="4" class="no-data">Aucun client sur liste noire</td></tr>';
+                return;
+            }
+
+            var html = '';
+            for (var i = 0; i < blacklist.length; i++) {
+                var b = blacklist[i];
+                var user = findUserByEmail(b.email);
+
+                html += '<tr>';
+                html += '<td>' + b.email + '</td>';
+                html += '<td>' + (user ? user.name : '-') + '</td>';
+                html += '<td>' + formatDate(b.date) + '</td>';
+                html += '<td><button class="btn btn-danger" onclick="removeFromBlacklist(' + i + ')"><i class="fas fa-trash"></i> Retirer</button></td>';
+                html += '</tr>';
+            }
+
+            table.innerHTML = html;
+        }
+
+        // Remove from blacklist
+        function removeFromBlacklist(index) {
+            blacklist.splice(index, 1);
+            localStorage.setItem('blacklist', JSON.stringify(blacklist));
+            showToast('Client retiré de la liste noire', 'success');
+            loadData();
+        }
+
+        // Render clients
+        function renderClients() {
+            var table = document.getElementById('clientsTable');
+
+            // Get only non-admin users
+            var clients = allUsers.filter(function (u) { return !u.isAdmin; });
+
+            if (clients.length === 0) {
+                table.innerHTML = '<tr><td colspan="4" class="no-data">Aucun client</td></tr>';
+                return;
+            }
+
+            var html = '';
+            for (var i = 0; i < clients.length; i++) {
+                var c = clients[i];
+                var resCount = countReservations(c.email);
+
+                html += '<tr>';
+                html += '<td>' + c.name + '</td>';
+                html += '<td>' + c.email + '</td>';
+                html += '<td>' + (c.phone || '-') + '</td>';
+                html += '<td>' + resCount + '</td>';
+                html += '</tr>';
+            }
+
+            table.innerHTML = html;
+        }
+
+        // Count reservations
+        function countReservations(email) {
+            var count = 0;
+            for (var i = 0; i < allReservations.length; i++) {
+                if (allReservations[i].customer && allReservations[i].customer.email === email) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        // Find user by email
+        function findUserByEmail(email) {
+            for (var i = 0; i < allUsers.length; i++) {
+                if (allUsers[i].email === email) return allUsers[i];
+            }
+            return null;
+        }
+
+        // Open create modal
+        function openCreateModal() {
+            // Clear form
+            document.getElementById('createName').value = '';
+            document.getElementById('createEmail').value = '';
+            document.getElementById('createPhone').value = '';
+
+            // Set min date to today
+            document.getElementById('createDate').min = new Date().toISOString().split('T')[0];
+            document.getElementById('createDate').value = '';
+
+            openModal('createModal');
+        }
+
+        // Create reservation
+        function createReservation(event) {
+            event.preventDefault();
+
+            var clientName = document.getElementById('createName').value.trim();
+            var clientEmail = document.getElementById('createEmail').value.trim();
+            var clientPhone = document.getElementById('createPhone').value.trim();
+            var flightData = document.getElementById('createFlight').value.split('|');
+            var date = document.getElementById('createDate').value;
+            var time = document.getElementById('createTime').value;
+
+            // Validate
+            if (!clientName || !clientEmail) {
+                showToast('Nom et email requis', 'error');
+                return;
+            }
+
+            var reservation = {
+                id: 'RES-' + Date.now(),
+                flight: { name: flightData[0], price: parseInt(flightData[1]) },
+                destination: flightData[0],
+                date: new Date(date).toISOString(),
+                time: time,
+                price: parseInt(flightData[1]),
+                totalPrice: parseInt(flightData[1]),
+                customer: {
+                    name: clientName,
+                    email: clientEmail,
+                    phone: clientPhone
+                },
+                createdAt: new Date().toISOString(),
+                createdBy: 'admin'
+            };
+
+            allReservations.push(reservation);
+            localStorage.setItem('reservations', JSON.stringify(allReservations));
+
+            closeModal('createModal');
+            showToast('Réservation créée', 'success');
+            loadData();
+        }
+
+        // Format date
+        function formatDate(dateStr) {
+            var d = new Date(dateStr);
+            return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // Modal functions
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Logout
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('authToken');
+            window.location.href = 'try login.html';
+        }
+
+        // Toast
+        function showToast(message, type) {
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+
+            var icon = type === 'success' ? 'check-circle' : 'exclamation-circle';
+            var color = type === 'success' ? '#10b981' : '#ef4444';
+
+            toast.innerHTML = '<i class="fas fa-' + icon + '" style="color: ' + color + '"></i><span style="color: #333">' + message + '</span>';
+            container.appendChild(toast);
+
+            setTimeout(function () { toast.remove(); }, 3000);
+        }
+    </script>
+</body>
+
+</html>
